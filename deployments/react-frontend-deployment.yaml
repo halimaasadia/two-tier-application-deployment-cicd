@@ -14,7 +14,7 @@ spec:
         spec:
             containers:
                 - name: frontend
-                  image: techserve4u/react-two-tier-frontend:0.0.1
+                  image: shahedmehbub/feb-23-cicd-frontend
                   ports:
                     - containerPort: 80
 

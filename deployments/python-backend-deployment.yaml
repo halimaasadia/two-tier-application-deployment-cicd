@@ -16,7 +16,7 @@ spec:
     spec:
       containers:
       - name: python-backend-service
-        image: techserve4u/python-two-tier-backend:0.0.1
+        image: shahedmehbub/feb-23-cicd-backend
         imagePullPolicy: Always
 
 ---
