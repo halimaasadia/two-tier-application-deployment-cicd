@@ -17,18 +17,3 @@ spec:
                   image: shahedmehbub/feb-23-cicd-frontend
                   ports:
                     - containerPort: 80
-
----
-
-apiVersion: v1
-kind: Service
-metadata:
-    name: frontend-nodeport-service
-spec:
-    type: NodePort
-    selector:
-        component: frontend-deployment
-    ports:
-        - port: 80
-          targetPort: 80
-          nodePort: 30006

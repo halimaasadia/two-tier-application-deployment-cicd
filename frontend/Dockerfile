@@ -10,7 +10,7 @@ COPY . /src
 WORKDIR /src
 COPY ./package* ./
 RUN npm install
-RUN yarn build
+RUN npm run build
 
 FROM nginx:latest
 RUN rm -rf /usr/share/nginx/html

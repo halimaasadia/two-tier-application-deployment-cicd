@@ -1,0 +1,42 @@
+
+stages:
+  - build
+  - deploy
+ 
+docker_build_backend:
+  stage: build
+  image: docker:latest
+  services:
+    - docker:dind
+  script:
+    - docker build -t backend backend
+    - docker tag backend halimasadia9/oct-18-cicd-backend:latest
+    - echo "$DOCKERHUB_PASSWORD" | docker login -u  halimasadia9 --password-stdin
+    - docker push halimasadia9/oct-18-cicd-backend:latest
+ 
+docker_build_frontend:
+  stage: build
+  image: docker:latest
+  services:
+    - docker:dind
+  script:
+    - docker build -t frontend frontend
+    - docker tag frontend halimasadia9/oct-18-cicd-frontend:latest
+    - echo "$DOCKERHUB_PASSWORD" | docker login -u halimasadia9 --password-stdin
+    - docker push halimasadia9/oct-18-cicd-frontend:latest
+ 
+deploy_backend_k8s:
+  stage: deploy
+  image: bearengineer/awscli-kubectl
+  script:
+    - aws eks update-kubeconfig --region us-east-1 --name oct-18-eks
+    - kubectl apply -f deployments/backend-deployment.yaml -f deployments/backend-service.yaml
+    - kubectl rollout restart -f deployments/backend-deployment.yaml
+ 
+deploy_frontend_k8s:
+  stage: deploy
+  image: bearengineer/awscli-kubectl
+  script:
+    - aws eks update-kubeconfig --region us-east-1 --name oct-18-eks
+    - kubectl apply -f deployments/frontend-deployment.yaml -f deployments/frontend-service.yaml
+    - kubectl rollout restart -f deployments/frontend-deployment.yaml
