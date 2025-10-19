@@ -1,10 +1,10 @@
-FROM python:3.8.7-slim-buster
+FROM python:3.11-slim-bookworm
 
 RUN mkdir /app
 WORKDIR /app
 
 RUN apt-get update -y 
-RUN apt-get install -y python-pip python-dev
+RUN apt-get install -y python3-pip python3-dev
 
 COPY ./requirements.txt /app/requirements.txt
 
